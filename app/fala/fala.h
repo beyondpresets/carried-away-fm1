@@ -233,17 +233,24 @@ FA_FN void fa_icon(char icon, int x, int y, int size, uint16_t color)
     const uint8_t *g = fa_find(&fa_icons, icon);
     if (g) fa_shape(g, (float)x, (float)(y + size), (float)size / 200.0f, color);
 }
-/* "DARK MATTER" to "Dark matter"; a letter next to a digit stays as it is. */
+/* "DARK MATTER" to "Dark matter". Kept as they are: text that already has small
+ * letters, words without a vowel (BPM, CH), letters beside a digit (K1) and a
+ * letter on its own (PRELUDE IN C). */
 FA_FN void fa_nice(char *out, const char *in, unsigned size)
 {
-    unsigned n = 0, first = 1;
-    for (; in[n] && n + 1U < size; ++n) {
-        unsigned upper = in[n] >= 'A' && in[n] <= 'Z', digit = in[n + 1] >= '0' && in[n + 1] <= '9';
-        /* "PRELUDE IN C": a letter on its own is a note name. */
-        if (upper && n && in[n - 1] == ' ' && (!in[n + 1] || in[n + 1] == ' ')) digit = 1;
-        out[n] = (char)(upper && !first && !digit ? in[n] + 32 : in[n]);
-        if (upper || (in[n] >= 'a' && in[n] <= 'z')) first = 0;
-        if (n && in[n] == ' ' && in[n - 1] == ' ') first = 1; /* a new part of the line */
+    unsigned n = 0, start = 0, first = 1, vowel = 0, small = 0;
+    for (; in[n] && n + 1U < size; ++n) small |= in[n] >= 'a' && in[n] <= 'z';
+    for (n = 0;; ++n) {
+        char c = n + 1U < size ? in[n] : 0;
+        if (c >= 'A' && c <= 'Z') { vowel |= c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U' || c == 'Y'; continue; }
+        /* The word is start..n. */
+        unsigned keep = small || !vowel || (c >= '0' && c <= '9');
+        for (unsigned i = start; i < n; ++i) out[i] = keep || (first && i == start) ? in[i] : (char)(in[i] + 32);
+        if (n > start) first = 0;
+        if (!c) break;
+        out[n] = c;
+        if (c == ' ' && n && in[n - 1] == ' ') first = 1; /* a new part of the line */
+        start = n + 1U; vowel = 0;
     }
     while (n && out[n - 1] == ' ') --n;
     out[n] = 0;
