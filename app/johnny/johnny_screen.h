@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - two-tone phone LCD: 80 x 80 square pixels on the 240 x 240 screen. */
+/* CARRIED AWAY - the screen: Fala 240 liquid layers, 240 x 240. */
 #pragma once
 #include "johnny_port.h"
 enum { JOHNNY_SCREEN_W = 240, JOHNNY_SCREEN_H = 240 };

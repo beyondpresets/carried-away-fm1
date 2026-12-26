@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - M-VAVE FM-1 adapter (fm1_open SDK).
+/* CARRIED AWAY (formerly NEURAL JOHNNY) - M-VAVE FM-1 adapter (fm1_open SDK).
  * Connects the platform-independent app to the FM-1 panel, LCD and LEDs.
  * Not part of the PC test or the browser version.
  *
@@ -30,32 +30,32 @@ const void *const *johnny_keep_linked_table(void) { return johnny_keep_linked; }
 
 volatile uint8_t johnny_active = 1;
 
-/* The picture is redrawn in bands of 4 phone rows (12 screen rows); only the
- * bands whose phone pixels changed since the last frame are sent. */
-enum { BAND_LCD_ROWS = 4, BAND_ROWS = BAND_LCD_ROWS * MM_CELL, FRAME_MS = 40 };
+/* The picture goes out in strips of 12 rows, a few per control poll so keys and
+ * pads never wait for the LCD. A strip that looks the same is not sent. */
+enum { BAND_ROWS = 12, BANDS = FM1_SCREEN_HEIGHT / BAND_ROWS, BANDS_PER_POLL = 4 };
 static uint16_t band[FM1_SCREEN_WIDTH * BAND_ROWS];
-static uint8_t shown[MM_LCD_H][MM_LCD_W / 8];
-static unsigned shown_serial = ~0u, shown_view = ~0u;
-static uint32_t last_frame;
+static uint32_t shown[BANDS];
+static unsigned shown_serial = ~0u, next_band = BANDS;
 
 void johnny_hal_led(unsigned index, int on) { fm1_led_set(index, on); }
 
-static void redraw(uint32_t now)
+static void redraw(unsigned strips)
 {
-    unsigned serial = johnny_lcd_serial(), view = johnny_view();
-    if (serial == shown_serial) return;
-    int full = view != shown_view;
-    if (!full && now - last_frame < FRAME_MS) return;
-    last_frame = now;
-    const uint8_t *lcd = johnny_lcd();
-    for (unsigned b = 0; b < MM_LCD_H / BAND_LCD_ROWS; ++b) {
-        const uint8_t *rows = lcd + b * BAND_LCD_ROWS * (MM_LCD_W / 8);
-        if (!full && !memcmp(rows, shown[b * BAND_LCD_ROWS], BAND_LCD_ROWS * (MM_LCD_W / 8))) continue;
-        memcpy(shown[b * BAND_LCD_ROWS], rows, BAND_LCD_ROWS * (MM_LCD_W / 8));
-        johnny_screen_band(b * BAND_ROWS, BAND_ROWS, band);
-        fm1_screen_blit(0, b * BAND_ROWS, FM1_SCREEN_WIDTH, BAND_ROWS, band, FM1_SCREEN_WIDTH * BAND_ROWS);
+    if (next_band >= BANDS) {
+        unsigned serial = johnny_screen_serial();
+        if (serial == shown_serial) return;
+        shown_serial = serial;
+        next_band = 0;
     }
-    shown_serial = serial; shown_view = view;
+    for (; strips && next_band < BANDS; --strips, ++next_band) {
+        johnny_screen_band(next_band * BAND_ROWS, BAND_ROWS, band);
+        uint32_t sum = 2166136261u;
+        for (unsigned i = 0; i < FM1_SCREEN_WIDTH * BAND_ROWS; ++i) sum = (sum ^ band[i]) * 16777619u;
+        if (sum == shown[next_band]) continue;
+        shown[next_band] = sum;
+        fm1_screen_blit(0, next_band * BAND_ROWS, FM1_SCREEN_WIDTH, BAND_ROWS, band, FM1_SCREEN_WIDTH * BAND_ROWS);
+    }
+    johnny_screen_busy = next_band < BANDS;
 }
 
 void johnny_fm1_init(void)
@@ -64,9 +64,10 @@ void johnny_fm1_init(void)
     fm1_screen_init();
     fm1_engine_pause(); fm1_engine_stop(); fm1_engine_resume(); /* the FM instrument stays silent */
     for (unsigned i = 0; i < 41; ++i) fm1_led_set(i, 0);
-    shown_serial = ~0u; shown_view = ~0u;
+    shown_serial = ~0u; next_band = BANDS;
+    memset(shown, 0, sizeof shown);
     johnny_init(fm1_millis());
-    redraw(fm1_millis());
+    redraw(BANDS);
 }
 
 void johnny_fm1_control(void)
@@ -76,5 +77,5 @@ void johnny_fm1_control(void)
     groove_master_update(c.knob);              /* MASTER knob keeps working as volume */
     uint32_t now = fm1_millis();
     johnny_tick(now, c.keys & 0x07ffffffu, c.buttons & 0x3fffu, c.encoders);
-    redraw(now);
+    redraw(BANDS_PER_POLL);
 }

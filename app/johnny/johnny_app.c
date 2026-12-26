@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - app logic (see johnny_app.h).
+/* CARRIED AWAY (formerly NEURAL JOHNNY) - app logic (see johnny_app.h).
  *
  *  1. Start screen: name, a few words, "play me 1-16 notes".
  *  2. The first key starts a silent 132 BPM clock; the notes are snapped to
@@ -24,7 +24,6 @@
 #include "johnny_app.h"
 #include "johnny_model.h"
 #include "johnny_synth.h"
-#include "johnny_font.h"
 #include "johnny_lights.h"
 #include "johnny_groove.h"
 #include <string.h>
@@ -100,12 +99,12 @@ static struct {
     uint32_t arr_bar0, planned_for, seen_wraps, reps, seen_swaps, block_bar;
     /* screen */
     uint32_t last_frame, serial;
-    float amp[L_COUNT];
+    float amp[L_COUNT], level[L_COUNT];
     /* knob label */
     char osd[2][14];
     uint32_t osd_until;
 } S;
-static uint8_t lcd[MM_LCD_H][MM_LCD_W / 8];
+static int16_t surface[L_COUNT][MM_WAVE_POINTS];   /* 1/8 pixel from the top */
 
 /* ------------------------------------------------------------- model use */
 static int tok_allowed(unsigned t)
@@ -407,57 +406,6 @@ static void check_seed_done(const ms_clock *c, uint32_t keys)
 }
 
 /* ------------------------------------------------------------- picture */
-static void lcd_clear(void) { memset(lcd, 0, sizeof lcd); }
-static void lcd_set(int x, int y) { if (x >= 0 && y >= 0 && x < MM_LCD_W && y < MM_LCD_H) lcd[y][x >> 3] |= (uint8_t)(0x80u >> (x & 7)); }
-static void lcd_text(int x, int y, const char *s)
-{
-    for (; *s; ++s, x += 6) {
-        unsigned ch = (unsigned char)*s;
-        if (ch >= 'a' && ch <= 'z') ch -= 32;
-        if (ch < 32 || ch > 95) ch = '?';
-        for (int r = 0; r < 7; ++r)
-            for (int b = 0; b < 5; ++b)
-                if (mm_font[ch - 32][r] & (0x10u >> b)) lcd_set(x + b, y + r);
-    }
-}
-static void lcd_text_c(int y, const char *s) { lcd_text((MM_LCD_W - (int)strlen(s) * 6 + 1) / 2, y, s); }
-
-/* Tiny 3x5 letters, only the ones the start screen's credit and version need. */
-static const struct { char c; uint8_t rows[5]; } TINY[] = {
-    {'O', {7, 5, 5, 5, 7}}, {'R', {6, 5, 6, 5, 5}}, {'I', {7, 2, 2, 2, 7}}, {'N', {5, 7, 7, 7, 5}},
-    {'-', {0, 0, 7, 0, 0}}, {'M', {5, 7, 7, 5, 5}}, {'U', {5, 5, 5, 5, 7}}, {'S', {7, 4, 7, 1, 7}},
-    {'C', {7, 4, 4, 4, 7}}, {'A', {2, 5, 7, 5, 5}}, {'V', {5, 5, 5, 5, 2}}, {'1', {2, 6, 2, 2, 7}},
-    {'0', {7, 5, 5, 5, 7}}, {'.', {0, 0, 0, 0, 2}},
-};
-static void lcd_tiny_c(int y, const char *s)
-{
-    int x = (MM_LCD_W - ((int)strlen(s) * 4 - 1)) / 2;
-    for (; *s; ++s, x += 4)
-        for (unsigned g = 0; g < sizeof TINY / sizeof TINY[0]; ++g)
-            if (TINY[g].c == *s)
-                for (int r = 0; r < 5; ++r)
-                    for (int b = 0; b < 3; ++b)
-                        if (TINY[g].rows[r] & (4u >> b)) lcd_set(x + b, y + r);
-}
-
-static void draw_start(void)
-{
-    lcd_clear();
-    for (int x = 8; x < 72; ++x) {                       /* a small oscillator over the name */
-        int y = 9 + (int)(4.0f * mm_sin01((float)(x - 8) / 21.0f));
-        lcd_set(x, y);
-    }
-    lcd_text_c(18, "NEURAL JOHNNY");
-    for (int x = 12; x < 68; x += 2) lcd_set(x, 27);
-    lcd_text_c(32, "PLAY ME 1-16");
-    lcd_text_c(41, "NOTES. I WILL");
-    lcd_text_c(50, "CARRY YOUR");
-    lcd_text_c(59, "MELODY ON.");
-    lcd_tiny_c(73, "ORION-MUSICA V" JOHNNY_VERSION);
-    if ((S.now / 500u) & 1u)                              /* blinking phone cursor */
-        for (int y = 59; y < 66; ++y) for (int x = 70; x < 74; ++x) lcd_set(x, y);
-}
-
 static float wave(unsigned l, float x, float t, unsigned pitch, uint32_t frame)
 {
     switch (l) {
@@ -482,33 +430,33 @@ static float wave(unsigned l, float x, float t, unsigned pitch, uint32_t frame)
     }
 }
 
+/* Every sound is a layer of liquid; its surface is the sound's oscillator wave.
+ * A sound that joins rises from below, one that leaves drains away. The layers
+ * that play share the height. johnny_screen.c paints what is left here. */
 static void draw_waves(uint32_t now, unsigned mask)
 {
     static const float gain[L_COUNT] = { 15.0f, 24.0f, 12.0f, 6.0f, 14.0f, 9.0f, 8.0f, 7.0f, 13.0f };
     static const float idle[L_COUNT] = { 1.5f, 1.0f, 1.2f, 0.8f, 2.0f, 0.8f, 1.0f, 1.0f, 1.0f };
-    lcd_clear();
     float t = (float)now * 0.001f;
     uint32_t frame = now / 40u;
+    if (S.rec) mask |= 1u << L_LEAD;
+    unsigned count = 0, place = 0;
+    for (unsigned l = 0; l < L_COUNT; ++l) count += (mask >> l) & 1u;
+    float room = 204.0f / (float)(count ? count : 1u), limit = room * 0.62f;
+    if (limit > 74.0f) limit = 74.0f;
+    float size = count > 4u ? 1.3f : count > 2u ? 1.8f : 2.6f;   /* screen pixels per unit */
     for (unsigned l = 0; l < L_COUNT; ++l) {
         int on = (mask >> l) & 1u;
-        if (l == L_LEAD && S.rec) on = 1;
-        float lvl = ms_level(l);
-        float target = on ? idle[l] + lvl * gain[l] : lvl * gain[l] * 0.4f;
+        float target = on ? idle[l] + ms_level(l) * gain[l] : 0.0f;
         S.amp[l] += (target - S.amp[l]) * 0.4f;
-        if (!on && S.amp[l] < 0.6f) continue;           /* resting: the line is gone */
+        float home = on ? 34.0f + room * ((float)place++ + (count == 1u ? 0.5f : 0.35f)) : 268.0f;
+        if (S.level[l] < 1.0f) S.level[l] = 268.0f;       /* first picture */
+        S.level[l] += (home - S.level[l]) * 0.18f;
         unsigned pitch = ms_pitch(l);
-        int prev = 0;
-        for (int x = 0; x < MM_LCD_W; ++x) {
-            float v = S.amp[l] * wave(l, (float)x / (float)MM_LCD_W, t, pitch, frame);
-            if (v > 33.0f) v = 33.0f;
-            if (v < -33.0f) v = -33.0f;
-            int y = 40 + (int)(v < 0 ? v - 0.5f : v + 0.5f);
-            if (x == 0) prev = y;
-            int a = prev, b = y;                         /* join to the previous column */
-            if (b > a + 1) { for (int k = a + 1; k <= b; ++k) lcd_set(x, k); }
-            else if (b < a - 1) { for (int k = b; k < a; ++k) lcd_set(x, k); }
-            else lcd_set(x, y);
-            prev = y;
+        for (unsigned x = 0; x < MM_WAVE_POINTS; ++x) {
+            float v = size * S.amp[l] * wave(l, (float)x / (float)MM_WAVE_POINTS, t, pitch, frame);
+            v = S.level[l] + (v > limit ? limit : v < -limit ? -limit : v);
+            surface[l][x] = (int16_t)(v * 8.0f);
         }
     }
 }
@@ -590,21 +538,6 @@ static void knobs(const int16_t *enc)
         K.gate = clampi(K.gate + 5 * enc[JK_ALGO], 15, 120); apply_sound();
         osd("LENGTH", K.gate, 0, K.gate < 40 ? "STACCATO" : K.gate > 90 ? "LEGATO" : "PLUCK");
     }
-}
-
-static void lcd_unset_rect(int x0, int y0, int x1, int y1)
-{
-    for (int y = y0; y < y1; ++y) for (int x = x0; x < x1; ++x)
-        if (x >= 0 && y >= 0 && x < MM_LCD_W && y < MM_LCD_H) lcd[y][x >> 3] &= (uint8_t)~(0x80u >> (x & 7));
-}
-static void draw_osd(void)
-{
-    if ((int32_t)(S.now - S.osd_until) >= 0) return;
-    int lines = S.osd[1][0] ? 2 : 1;
-    lcd_unset_rect(0, 0, MM_LCD_W, 2 + 9 * lines);
-    lcd_text_c(1, S.osd[0]);
-    if (lines > 1) lcd_text_c(10, S.osd[1]);
-    for (int x = 0; x < MM_LCD_W; x += 2) lcd_set(x, 2 + 9 * lines);
 }
 
 /* ------------------------------------------------------------- OCT- / OCT+ */
@@ -693,7 +626,7 @@ void johnny_init(uint32_t now)
     S.solo = 0xff; S.oct_first = 0xff;
     jg_init(now);
     knobs_default();
-    draw_start(); ++S.serial;
+    ++S.serial;
 }
 
 void johnny_tick(uint32_t now, uint32_t keys, uint32_t buttons, const int16_t *enc)
@@ -747,10 +680,7 @@ void johnny_tick(uint32_t now, uint32_t keys, uint32_t buttons, const int16_t *e
             if (S.seen_wraps != 0xffffffffu) develop();
             S.seen_wraps = c.wraps;
         }
-        if (now - S.last_frame >= 33u) { S.last_frame = now; draw_waves(now, c.mask); draw_osd(); ++S.serial; }
-    } else if (S.view == MM_VIEW_START) {
-        static uint32_t blink;
-        if (now / 500u != blink) { blink = now / 500u; draw_start(); ++S.serial; }
+        if (now - S.last_frame >= 40u && !johnny_screen_busy) { S.last_frame = now; draw_waves(now, c.mask); ++S.serial; }
     }
     {   /* neural light waves on every key and button */
         ms_clock lc = {0};
@@ -763,9 +693,11 @@ void johnny_tick(uint32_t now, uint32_t keys, uint32_t buttons, const int16_t *e
     }
 }
 
-const uint8_t *johnny_lcd(void) { return &lcd[0][0]; }
+uint8_t johnny_screen_busy;
+const int16_t *johnny_surface(unsigned layer) { return surface[layer]; }
+const char *johnny_message(unsigned line) { return (int32_t)(S.now - S.osd_until) < 0 ? S.osd[line] : ""; }
 unsigned johnny_view(void) { return S.view; }
-unsigned johnny_lcd_serial(void) { return S.serial; }
+unsigned johnny_screen_serial(void) { return S.serial; }
 unsigned johnny_layers_on(void) { ms_clock c; ms_get_clock(&c); return c.mask; }
 unsigned johnny_repeats(void) { return S.reps; }
 const uint8_t *johnny_debug_phrase(unsigned *len, unsigned *tonic) { *len = S.len; *tonic = S.tonic_midi; return S.toks; }
