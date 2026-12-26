@@ -78,7 +78,7 @@ jobs:
           $sha = (Get-Content docs/downloads/SHA256SUMS.txt -Raw).Trim()
           $notes += ''
           $notes += '### Install'
-          $notes += 'Open the web installer: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/install/ (desktop Chrome or Edge, USB). Or flash `NeuralJohnny.fwsc` by hand.'
+          $notes += 'Open the web installer: https://beyondpresets.github.io/carried-away-fm1/install/ (desktop Chrome or Edge, USB). Or flash `NeuralJohnny.fwsc` by hand.'
           $notes += ''
           $notes += ('SHA-256: `' + $sha + '`')
           Set-Content -Path release-notes.md -Value $notes -Encoding utf8

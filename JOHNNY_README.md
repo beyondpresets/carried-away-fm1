@@ -80,4 +80,4 @@ CONTROLS
 STORAGE
   Carried Away saves nothing in the FM-1's Flash.
 
-Full manual with pictures: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/manual/
+Full manual with pictures: https://beyondpresets.github.io/carried-away-fm1/manual/

@@ -11,10 +11,10 @@ all 41 key and button lights fire like a neural net in time with the music. The 
 buttons FX..REC are drum pads: tap a groove and a second model continues it as an extra layer.
 OCT- mutes sounds one by one (your drum groove first, the melody last), OCT+ brings them back, both held = one random sound alone.
 
-[**Play in the browser**](https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/play/) ·
-[**Install on the FM-1**](https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/install/) ·
-[**Manual**](https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/manual/) · [Player notes](JOHNNY_README.md) ·
-[**Releases**](https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/releases)
+[**Play in the browser**](https://beyondpresets.github.io/carried-away-fm1/play/) ·
+[**Install on the FM-1**](https://beyondpresets.github.io/carried-away-fm1/install/) ·
+[**Manual**](https://beyondpresets.github.io/carried-away-fm1/manual/) · [Player notes](JOHNNY_README.md) ·
+[**Releases**](https://github.com/beyondpresets/carried-away-fm1/releases)
 
 > **Version 1.1.0: new name, new screens.** Version 1.0.0 was tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1): the AI
 > models run on the device itself, and surprisingly well. 1.1 keeps the models, the synth and the lights. Back up your FM-1 projects before installing. See [CHANGELOG.md](CHANGELOG.md).
