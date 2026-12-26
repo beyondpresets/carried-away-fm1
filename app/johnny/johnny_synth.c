@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - hypnotic techno synth and step sequencer (see johnny_synth.h).
+/* CARRIED AWAY - hypnotic techno synth and step sequencer (see johnny_synth.h).
  * Everything here after ms_init runs in the audio interrupt, except the small
  * ms_* setters, which only write single words the interrupt reads. */
 #include "johnny_synth.h"

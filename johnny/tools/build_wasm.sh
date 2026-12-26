@@ -1,5 +1,5 @@
 #!/bin/sh
-# NEURAL JOHNNY - build the browser version (johnny/prototype/index.html and
+# CARRIED AWAY - build the browser version (johnny/prototype/index.html and
 # docs/play/index.html) from the very same C sources as the firmware.
 set -e
 cd "$(dirname "$0")/../.."

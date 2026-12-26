@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - the player's drum groove on the 11 panel pads, continued
+/* CARRIED AWAY - the player's drum groove on the 11 panel pads, continued
  * by the groove model. Control task only. */
 #pragma once
 #include "johnny_port.h"

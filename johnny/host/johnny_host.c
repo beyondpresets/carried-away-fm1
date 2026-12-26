@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - PC test: a scripted player plays a motif, lets the model run
+/* CARRIED AWAY - PC test: a scripted player plays a motif, lets the model run
  * for a while, plays a second motif, and the result is written as a WAV,
  * a bar-by-bar log and a few screen dumps (raw RGB565, 240 x 240).
  *   make -C johnny/host && ./johnny/host/johnny_host out_dir */

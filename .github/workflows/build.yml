@@ -1,12 +1,13 @@
-# Neural Johnny: build the firmware and the installer site in the cloud (GitHub Actions).
+# Carried Away: build the firmware and the installer site in the cloud (GitHub Actions).
 # Runs on every push to main, or by hand: Actions > build > Run workflow.
-# Result: the "Neural Johnny" download (firmware, installer, checksum) and, if GitHub Pages
+# Result: the "Carried Away" download (firmware, installer, checksum) and, if GitHub Pages
 # is set to "GitHub Actions", the live site with a ready installer.
 name: build
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
         timeout-minutes: 40
         run: ./tools/ci/Install-JieLi.ps1
 
-      - name: Build Neural Johnny (firmware + installer + site)
+      - name: Build Carried Away (firmware + installer + site)
         shell: pwsh
         timeout-minutes: 30
         run: |
@@ -77,12 +78,12 @@ jobs:
           $sha = (Get-Content docs/downloads/SHA256SUMS.txt -Raw).Trim()
           $notes += ''
           $notes += '### Install'
-          $notes += 'Open the web installer: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/install/ (desktop Chrome or Edge, USB). Or flash `NeuralJohnny.fwsc` by hand.'
+          $notes += 'Open the web installer: https://beyondpresets.github.io/carried-away-fm1/install/ (desktop Chrome or Edge, USB). Or flash `NeuralJohnny.fwsc` by hand.'
           $notes += ''
           $notes += ('SHA-256: `' + $sha + '`')
           Set-Content -Path release-notes.md -Value $notes -Encoding utf8
           Copy-Item docs/install/flasher.html NeuralJohnny-installer.html
-          gh release create $tag --target $env:GITHUB_SHA docs/downloads/NeuralJohnny.fwsc docs/downloads/SHA256SUMS.txt docs/downloads/JOHNNY_README.md NeuralJohnny-installer.html --title ('Neural Johnny ' + $version) --notes-file release-notes.md
+          gh release create $tag --target $env:GITHUB_SHA docs/downloads/NeuralJohnny.fwsc docs/downloads/SHA256SUMS.txt docs/downloads/JOHNNY_README.md NeuralJohnny-installer.html --title ('Carried Away ' + $version) --notes-file release-notes.md
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -90,6 +91,7 @@ jobs:
 
   pages:
     needs: build
+    if: github.ref == 'refs/heads/main' # pull requests build, only main goes live
     runs-on: ubuntu-latest
     permissions:
       pages: write

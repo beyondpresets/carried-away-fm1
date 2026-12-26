@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Johnny manual</title>
-<meta name="description" content="The complete manual for Neural Johnny, TinyML firmware for the M-VAVE FM-1: first start, playing a melody, the model's answer, the layers, the knobs, the evolving sound, the drum pads and groove model, OCT mute and solo, the screen, the neural lights and troubleshooting.">
+<title>Carried Away manual</title>
+<meta name="description" content="The complete manual for Carried Away, TinyML firmware for the M-VAVE FM-1: first start, playing a melody, the model's answer, the layers, the knobs, the evolving sound, the drum pads and groove model, OCT mute and solo, the screen, the neural lights and troubleshooting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#c7f0d8;--panel:#b5e2c4;--line:#8fb49a;--ink:#43523d;--text:#2b3627;--dim:#4d5e48;--pixel:'Silkscreen',monospace;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--bg:#c7f0d8;--panel:#b5e2c4;--line:#8fb49a;--ink:#43523d;--text:#2b3627;--dim:#4d5e48;--pixel:var(--name);--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:16px;line-height:1.65}
@@ -42,12 +42,49 @@ figure{margin:16px 0;max-width:360px}
 figure img{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid var(--ink)}
 figcaption{font-size:14px;color:var(--dim);margin-top:6px}
 footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--dim);text-align:center}
+/* ---- Fala: the Beyond Presets look, same colours and letters as the app's screen ---- */
+:root{--bg:#fffcf0;--panel:#fcd757;--line:#d9d5c6;--ink:#2f2d28;--text:#2f2d28;--dim:#5e5b52;--dark:#2f2d28;--glow:#eefc57;--off:#5e5b52;--lime:#eefc57;--coral:#fc7a57;--pixel:'Hanken Grotesk',system-ui,sans-serif;--px:var(--pixel);--mono:'Hanken Grotesk',system-ui,sans-serif;--name:'Asimovian','Hanken Grotesk',system-ui,sans-serif}
+body{font-size:17px;font-weight:500}
+h1,h2,.brand,.bar .name,nav .brand,.hero h1{font-family:var(--name);font-weight:400;letter-spacing:0}
+h1{line-height:1}h1 small{letter-spacing:0;font-size:1em;margin-top:0}
+h3,h4,.kicker,.px,th,.btn,kbd,figcaption b,.sym b,.mode b,.state{font-weight:700;letter-spacing:0}
+h3{font-size:18px}.kicker{font-size:15px}
+th{font-size:15px}td:first-child{font-size:15px}figcaption b{font-size:15px;display:block}
+nav,.bar,.bar nav{border-color:var(--ink)}
+header.hero,section.hero{background:var(--panel);border-bottom:0}
+a{text-underline-offset:3px}
+.btn{border-radius:14px;border-width:2px;font-size:16px;background:var(--bg)}
+.btn.primary{background:var(--ink);color:var(--glow);border-color:var(--ink)}.btn.primary:hover{background:#000;color:var(--glow)}
+.btn:hover{background:var(--glow)}
+.card,.mode,.sym,.recipe,.gal figure,.console,.warn,.lcd,.tablewrap,.note.box{border-radius:18px;border-width:2px}
+.card{background:#fff}.mode,.gal figure{background:#fff}.sym:nth-child(3n+1){background:var(--glow)}.sym:nth-child(3n+2){background:var(--panel)}
+.mode b{border-radius:9px;color:var(--glow)}
+.console{background:#fff;overflow:hidden}.console .left{border-width:2px}
+.lcd{background:var(--glow);font-weight:700;border-width:2px}
+.warn{background:var(--panel);border-style:solid;border-color:var(--ink)}
+.steps>li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.lcd .bars{display:none}.steps li{border-radius:18px;border-width:2px}.order li{border-radius:10px;border-width:2px}
+.checks .mark{border-radius:8px;font-weight:700}.checks .ok .mark{background:var(--ink);color:var(--glow)}
+kbd{border-radius:8px;border-width:2px;background:#fff;padding:2px 8px;font-size:14px}
+code{border-radius:6px;background:#f3eedb}
+figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:6%;border:0}
+.device{border-radius:28px;border:0}.keys span,.net span,.led{border-radius:4px;border-color:var(--ink)}
+.keys span.on,.net span.on{box-shadow:none}
+.panel{border-radius:22px;border:0;color:var(--bg)}
+.panel .bar button,.panel .tog{border-radius:10px;color:var(--bg);border-color:var(--bg);font-weight:700}
+.panel .bar button[aria-pressed="true"]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
+.fn button,.blk button,.wht button{color:var(--bg);border-color:var(--ink);font-weight:700}
+.fn span,.device .note{color:var(--line)}.note{color:var(--dim)}.lcd{color:var(--ink)!important}.toc a,.box{border-radius:12px;border-width:2px}
+.faq details{border-bottom:2px solid var(--line)}
+table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+@media (max-width:480px){h1{font-size:46px}}
+main h2{font-family:var(--pixel);font-weight:700}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
   <div class="bar">
-    <a class="brand" href="../">NEURAL JOHNNY</a>
+    <a class="brand" href="../">Carried Away</a>
     <div class="links"><a href="../">Home</a><a href="../install/">Install</a><a href="../play/">Try it</a><a href="#knobs">Knobs</a><a href="#help">Help</a></div>
   </div>
 </nav>
@@ -75,12 +112,12 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 </aside>
 <main>
 <h1>Manual</h1>
-<p class="lead">Neural Johnny 1.0.0 for the M-VAVE FM-1. Built on FM1 Open V14. Tested on an original FM-1 (FCC ID: 2ARCP-FM1).</p>
+<p class="lead">Carried Away 1.1.0 (formerly Neural Johnny) for the M-VAVE FM-1. Built on FM1 Open V14. Version 1.0.0 was tested on an original FM-1 (FCC ID: 2ARCP-FM1); 1.1 changes the name and the screens.</p>
 <div class="box"><strong>Names used here.</strong> Buttons are written like <kbd>HOME</kbd>. The seven encoders are <kbd>SELECT</kbd>, <kbd>ALGORITHM</kbd>, <kbd>PRESETS</kbd> and <kbd>K1</kbd>&ndash;<kbd>K4</kbd> (the four knobs under the screen). <kbd>MASTER</kbd> is the volume. The keyboard has 27 keys, F3 to G5.</div>
 
 <h2 id="start">1. First start</h2>
-<p>After installing, the FM-1 restarts on the start screen: <code>NEURAL JOHNNY</code>, <code>PLAY ME 1-16 NOTES. I WILL CARRY YOUR MELODY ON.</code>, a blinking cursor and a small <code>ORION-MUSICA V1.0.0</code>, the version you run. Nothing plays yet: Johnny waits for your idea. While it waits, the key and button lights spark slowly.</p>
-<figure><img src="../assets/boot.png" width="480" height="480" alt="The start screen"><figcaption>The start screen. These are the only words Johnny shows, apart from knob labels.</figcaption></figure>
+<p>After installing, the FM-1 restarts on the start screen: <code>Carried Away</code>, <code>PLAY ME 1 TO 16 NOTES. I GET CARRIED AWAY.</code> and a small <code>BEYOND PRESETS 1.1.0</code>, the version you run. Nothing plays yet: it waits for your idea. While it waits, the key and button lights spark slowly.</p>
+<figure><img src="../assets/boot.png" width="480" height="480" alt="The start screen"><figcaption>The start screen. These are the only words the app shows, apart from knob labels.</figcaption></figure>
 
 <h2 id="panel">2. The panel</h2>
 <div class="table"><table>
@@ -103,7 +140,7 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 
 <h2 id="melody">3. Playing your melody</h2>
 <p>Play 1 to 16 notes. The first note starts a silent clock at 132 BPM; it becomes the first sixteenth of bar 1. Every note you play is snapped to the nearest sixteenth, so you do not need perfect timing. You hear your notes as you play them, and every key you press sends a light impulse along the keyboard.</p>
-<p>Johnny decides your melody is finished when one of these happens:</p>
+<p>The app decides your melody is finished when one of these happens:</p>
 <ul>
 <li>you leave 4 silent sixteenths before a bar line;</li>
 <li>your melody ran to the end of its bar and nothing follows in the first three sixteenths of the next one;</li>
@@ -133,11 +170,11 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 <p>Once a few sounds play, they start taking <b>breaths</b>: one sound rests for 1, 2 or 4 bars and comes back exactly on the next 8-bar line. A sound that has just come in does not rest straight away. With five or more sounds in, kick, bass and hats sometimes drop out together for a 4-bar <b>breakdown</b>, and sometimes even the melody holds its breath for a bar.</p>
 
 <h2 id="new">6. A new melody</h2>
-<p>Play new notes at any time. Everything keeps playing, the model's melody waits while you play, and as soon as you stop (same rules as in <a href="#melody">section 3</a>) Johnny carries the new motif on. The bass, drone and perc move to the new root.</p>
+<p>Play new notes at any time. Everything keeps playing, the model's melody waits while you play, and as soon as you stop (same rules as in <a href="#melody">section 3</a>) the app carries the new motif on. The bass, drone and perc move to the new root.</p>
 <p>After a new melody the sounds that were not in yet no longer come in one by one: each 8-bar line, one of them may join, in any order.</p>
 
 <h2 id="knobs">7. Knobs</h2>
-<p>While you turn a knob, its name and value show at the top of the screen for about a second, then only the lines are left.</p>
+<p>While you turn a knob, its name and value show at the top of the screen for about a second, then only the layers are left.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Knob</th><th scope="col">Label</th><th scope="col">Range</th><th scope="col">Start</th></tr></thead>
 <tbody>
@@ -200,7 +237,7 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 <tr><td><kbd>EDIT</kbd></td><td>Closed hat (it cuts the open hat)</td><td><kbd>REC</kbd></td><td>Cowbell</td></tr>
 <tr><td><kbd>GLO</kbd></td><td>Open hat</td><td></td><td></td></tr>
 </tbody></table></div>
-<p><b>Tapping a groove</b> works like playing a melody: hits snap to sixteenths, and the same rules decide when you are done (<a href="#melody">section 3</a>), 1 or 2 bars. Then the <b>groove model</b> plays an answer of the same length and the groove loops on its own, as the ninth sound, <b>GROOVE</b>, on top of Johnny's own drums. Every repeat it flips a hit or two of its answer, where it most wants a change, and keeps the answer about as busy as your groove. The four-on-the-floor kicks of the answer always stay.</p>
+<p><b>Tapping a groove</b> works like playing a melody: hits snap to sixteenths, and the same rules decide when you are done (<a href="#melody">section 3</a>), 1 or 2 bars. Then the <b>groove model</b> plays an answer of the same length and the groove loops on its own, as the ninth sound, <b>GROOVE</b>, on top of the app's own drums. Every repeat it flips a hit or two of its answer, where it most wants a change, and keeps the answer about as busy as your groove. The four-on-the-floor kicks of the answer always stay.</p>
 <p>While you tap a new groove, the old one waits, so you hear only your hits; when you stop, the new groove takes over. <kbd>K3</kbd> MUTATE and <kbd>K4</kbd> NOTES steer the groove model the same way as the melody model. GROOVE takes breaths like every other sound.</p>
 <div class="box">The buttons have no velocity and a firmer press than rubber pads. Tap steadily; everything snaps to the grid.</div>
 
@@ -216,11 +253,11 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 <p>Press both at about the same moment (within 70 ms) for the hold; a single press acts a moment after you press it. The arrangement keeps going underneath: new sounds still come in and take breaths while others are muted.</p>
 
 <h2 id="screen">12. The screen</h2>
-<p>The screen is an 80 &times; 80 grid of square pixels in two shades of green, like an old phone. Every sound is one oscillator line across the middle; the lines overlap. Each line has its own shape (soft wave for the melody, slow swell for the kick, saw for the bass, noise for hats and clap, square for the perc, pulses with grit for your GROOVE) and swings with its sound's volume. The melody's line gets more waves the higher the note. A sound that rests loses its line until it comes back.</p>
+<p>Every sound is one layer of coloured liquid, stacked in the order the sounds came in. Each layer has its own shape on top (soft wave for the melody, slow swell for the kick, saw for the bass, noise for hats and clap, square for the perc, pulses with grit for your GROOVE) and swings with its sound's volume. The melody's layer gets more waves the higher the note. A sound that rests loses its layer until it comes back. While you turn a knob its name and value sit in a yellow card at the top.</p>
 <figure><img src="../assets/full.png" width="480" height="480" alt="Seven oscillator lines"><figcaption>All seven sounds in.</figcaption></figure>
 
 <h2 id="lights">13. Neural lights</h2>
-<p>All 41 lights take part: the 27 keys and the 14 buttons. They are on or off, so Johnny draws with movement. Impulses run along the keys and, now and then, branch over to the button row, like signals in a net of neurons.</p>
+<p>All 41 lights take part: the 27 keys and the 14 buttons. They are on or off, so the app draws with movement. Impulses run along the keys and, now and then, branch over to the button row, like signals in a net of neurons.</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Sound</th><th scope="col">Light</th></tr></thead>
 <tbody>
@@ -239,7 +276,7 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 
 <h2 id="inside">14. How the models work</h2>
 <p>The model is a small neural network (a multilayer perceptron) with about 8,400 weights stored as 8-bit integers; it runs on the FM-1 itself: about 8,400 multiply-adds for each step it writes. For each sixteenth it looks at the last four steps, the steps half a bar, one bar and half the loop back, the last note played, and where it is in the bar, and gives a probability for every possible next step: a rest, or a note from an octave below to two octaves above the root.</p>
-<p>Johnny then keeps only the notes in the key of your melody and within a few semitones of its range, adjusts the odds with <kbd>K3</kbd> and <kbd>K4</kbd>, and draws one. The root and key come from your melody: the note you play most, first and lowest, in the minor-type scale that holds all of your notes.</p>
+<p>The app then keeps only the notes in the key of your melody and within a few semitones of its range, adjusts the odds with <kbd>K3</kbd> and <kbd>K4</kbd>, and draws one. The root and key come from your melody: the note you play most, first and lowest, in the minor-type scale that holds all of your notes.</p>
 <p>The <b>groove model</b> is a second, smaller network (about 4,400 weights). For each sixteenth it looks at each drum's hits one, two, four, eight and sixteen steps back and half a loop back, which drums you used, and where it is in the bar, and gives every drum its own chance to hit. Drums you did not play join only when it is very sure. It was trained on rule-built techno grooves: four-on-the-floor and broken kicks, backbeats, off-beat and sixteenth hats, syncopated rims and cowbells, tom fills at the end of a phrase.</p>
 <p>The melody model was trained on a rule-built collection of hypnotic techno motifs: minor, phrygian and dorian modes, pedal tones, arpeggios, short cells repeated with small changes, answers that land on the root or the fifth. The training script in the source (<code>johnny/tools/train_model.py</code>) can mix in your own loops from <code>johnny/data/</code>.</p>
 
@@ -247,15 +284,15 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 <ul>
 <li>The panel buttons have no velocity and every hit and note snaps to a sixteenth.</li>
 <li>Both models were trained on rule-built hypnotic-techno material, not on recordings. Anyone can retrain them on their own loops with <code>johnny/tools/train_model.py</code> and <code>train_drums.py</code>.</li>
-<li>Neural Johnny plays its own small synth; the FM-1's DX7 engine stays silent. It saves nothing to the FM-1's memory: every session starts from the start screen.</li>
+<li>Carried Away plays its own small synth; the FM-1's DX7 engine stays silent. It saves nothing to the FM-1's memory: every session starts from the start screen.</li>
 <li>The lights are on or off, there is no dimming.</li>
 </ul>
 
 <h2 id="help">16. Troubleshooting</h2>
 <h3>Nothing plays</h3>
-<p>Turn <kbd>MASTER</kbd> up and play a few notes. Johnny plays nothing before your first melody.</p>
+<p>Turn <kbd>MASTER</kbd> up and play a few notes. The app plays nothing before your first melody.</p>
 <h3>The answer starts too early or too late</h3>
-<p>Johnny decides you are done after a short gap. If it starts while you still want to play, keep playing: the new notes become a new melody. To play a longer idea, keep notes going into the second bar.</p>
+<p>The app decides you are done after a short gap. If it starts while you still want to play, keep playing: the new notes become a new melody. To play a longer idea, keep notes going into the second bar.</p>
 <h3>It never changes</h3>
 <p><kbd>K3</kbd> is on 0 (FROZEN). Turn it up.</p>
 <h3>It is too busy or too empty</h3>
@@ -270,6 +307,6 @@ footer{border-top:3px solid var(--ink);padding:24px;font-size:14px;color:var(--d
 <p><kbd>HOME</kbd> stops the music, clears the melody and resets every knob.</p>
 </main>
 </div>
-<footer>Neural Johnny 1.0.0 by Orion-Musica · code written together with Claude · built on FM1 Open · GPL-3.0</footer>
+<footer>Carried Away 1.1.0 by Orion-Musica · code written together with Claude · built on FM1 Open · GPL-3.0</footer>
 </body>
 </html>

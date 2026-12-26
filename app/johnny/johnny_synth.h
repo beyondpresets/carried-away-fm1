@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - hypnotic techno synth and step sequencer.
+/* CARRIED AWAY - hypnotic techno synth and step sequencer.
  * Nine layers sound from the audio interrupt (the eighth-plus-one is the
  * player's own drum groove on the panel buttons); the control task
  * (johnny_app.c, johnny_groove.c) only posts phrases, grooves, layer masks and
