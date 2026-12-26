@@ -1,6 +1,6 @@
 Carried Away - player notes
 ========================
-Version 1.1.0, formerly Neural the app. Version 1.0.0 was tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1).
+Version 1.1.0, formerly Neural Johnny. Version 1.0.0 was tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1).
 
 START
   The start screen shows the name, "PLAY ME 1 TO 16 NOTES. I GET CARRIED AWAY."
