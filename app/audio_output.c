@@ -88,7 +88,7 @@ FM1_AUDIO_CODE void fm1_output_mix(int32_t *output)
 {
     if (!output) return;
 #if NEURAL_JOHNNY
-    if (johnny_active) johnny_audio_render(output, FM1_BLOCK_FRAMES);   /* Neural Johnny: model lead + 7 layers */
+    if (johnny_active) johnny_audio_render(output, FM1_BLOCK_FRAMES);   /* Carried Away: model lead + 7 layers */
 #endif
     if (fm1_fx[0] | fm1_fx[1] | fm1_cut[0] | fm1_cut[1]) live_fx(output);
     unsigned target = fm1_engine_output_level();

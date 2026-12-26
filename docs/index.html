@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Johnny: an AI that keeps your melody going, on the M-VAVE FM-1</title>
-<meta name="description" content="Neural Johnny puts two tiny neural networks inside the M-VAVE FM-1. Play 1 to 16 notes and it keeps your melody going as a hypnotic techno track, a new sound every 8 bars; tap a groove on the drum pads and it continues that too. Knobs to steer it, OCT to mute and solo, oscillator lines on a 90s phone screen, neural light waves on every key. Tested on hardware. Free and open source.">
+<title>Carried Away: an AI that keeps your melody going, on the M-VAVE FM-1</title>
+<meta name="description" content="Carried Away puts two tiny neural networks inside the M-VAVE FM-1. Play 1 to 16 notes and it keeps your melody going as a hypnotic techno track, a new sound every 8 bars; tap a groove on the drum pads and it continues that too. Knobs to steer it, OCT to mute and solo, every sound a layer of colour on the screen, neural light waves on every key. Free and open source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#c7f0d8;--panel:#b5e2c4;--line:#8fb49a;--ink:#43523d;--text:#2b3627;--dim:#4d5e48;--dark:#141a13;--glow:#d9ffe4;--off:#2a3627;--pixel:'Silkscreen',monospace;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--bg:#c7f0d8;--panel:#b5e2c4;--line:#8fb49a;--ink:#43523d;--text:#2b3627;--dim:#4d5e48;--dark:#141a13;--glow:#d9ffe4;--off:#2a3627;--pixel:var(--name);--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:16px;line-height:1.6;overflow-x:clip}
@@ -40,7 +40,7 @@ h1 small{display:block;font-size:.42em;letter-spacing:3px;margin-top:10px}
 .net .keys{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:2px}
 .net span{height:12px;background:var(--off);border:1px solid #0b0f0a}
 .net .keys span{height:26px}
-.net span.on{background:var(--glow);box-shadow:0 0 10px rgba(159,255,176,.65)}
+.net span.on{background:var(--glow);box-shadow:0 0 10px transparent}
 .tested{margin:22px 0 0;max-width:560px;border-left:6px solid var(--ink);padding:4px 0 4px 14px;font-size:15px}
 .note{font-size:13px;color:#9fc7ab;margin:10px 0 0;font-family:var(--mono)}
 h2{font-family:var(--pixel);font-size:28px;margin:0 0 14px;letter-spacing:1px}
@@ -62,8 +62,8 @@ th,td{text-align:left;padding:10px 12px;border-bottom:2px dashed var(--line);ver
 th{font-family:var(--pixel);font-weight:400;font-size:13px;letter-spacing:1px;border-bottom:3px solid var(--ink)}
 td:first-child{font-family:var(--pixel);font-size:13px;white-space:nowrap}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
-.steps li::before{content:counter(s);font-family:var(--pixel);font-size:22px;border:3px solid var(--ink);text-align:center;line-height:44px;height:50px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.steps>li::before{content:counter(s);font-family:var(--pixel);font-size:22px;border:3px solid var(--ink);text-align:center;line-height:44px;height:50px}
 .steps p{margin:4px 0 0}
 .order{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .order li{font-family:var(--pixel);font-size:13px;border:3px solid var(--ink);padding:6px 10px}
@@ -73,14 +73,50 @@ footer{padding:32px 0 56px;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width:860px){.hero .wrap,.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.net .keys{gap:1px}}
+/* ---- Fala: the Beyond Presets look, same colours and letters as the app's screen ---- */
+:root{--bg:#fffcf0;--panel:#fcd757;--line:#d9d5c6;--ink:#2f2d28;--text:#2f2d28;--dim:#5e5b52;--dark:#2f2d28;--glow:#eefc57;--off:#5e5b52;--lime:#eefc57;--coral:#fc7a57;--pixel:'Hanken Grotesk',system-ui,sans-serif;--px:var(--pixel);--mono:'Hanken Grotesk',system-ui,sans-serif;--name:'Asimovian','Hanken Grotesk',system-ui,sans-serif}
+body{font-size:17px;font-weight:500}
+h1,h2,.brand,.bar .name,nav .brand,.hero h1{font-family:var(--name);font-weight:400;letter-spacing:0}
+h1{line-height:1}h1 small{letter-spacing:0;font-size:1em;margin-top:0}
+h3,h4,.kicker,.px,th,.btn,kbd,figcaption b,.sym b,.mode b,.state{font-weight:700;letter-spacing:0}
+h3{font-size:18px}.kicker{font-size:15px}
+th{font-size:15px}td:first-child{font-size:15px}figcaption b{font-size:15px;display:block}
+nav,.bar,.bar nav{border-color:var(--ink)}
+header.hero,section.hero{background:var(--panel);border-bottom:0}
+a{text-underline-offset:3px}
+.btn{border-radius:14px;border-width:2px;font-size:16px;background:var(--bg)}
+.btn.primary{background:var(--ink);color:var(--glow);border-color:var(--ink)}.btn.primary:hover{background:#000;color:var(--glow)}
+.btn:hover{background:var(--glow)}
+.card,.mode,.sym,.recipe,.gal figure,.console,.warn,.lcd,.tablewrap,.note.box{border-radius:18px;border-width:2px}
+.card{background:#fff}.mode,.gal figure{background:#fff}.sym:nth-child(3n+1){background:var(--glow)}.sym:nth-child(3n+2){background:var(--panel)}
+.mode b{border-radius:9px;color:var(--glow)}
+.console{background:#fff;overflow:hidden}.console .left{border-width:2px}
+.lcd{background:var(--glow);font-weight:700;border-width:2px}
+.warn{background:var(--panel);border-style:solid;border-color:var(--ink)}
+.steps>li::before{border-radius:12px;border-width:2px;background:var(--ink);color:var(--glow);border-color:var(--ink);font-weight:700}
+.lcd .bars{display:none}.steps li{border-radius:18px;border-width:2px}.order li{border-radius:10px;border-width:2px}
+.checks .mark{border-radius:8px;font-weight:700}.checks .ok .mark{background:var(--ink);color:var(--glow)}
+kbd{border-radius:8px;border-width:2px;background:#fff;padding:2px 8px;font-size:14px}
+code{border-radius:6px;background:#f3eedb}
+figure img,.gal img,.shot img,.device img,.hero-boot img,.toc img{image-rendering:auto;border-radius:6%;border:0}
+.device{border-radius:28px;border:0}.keys span,.net span,.led{border-radius:4px;border-color:var(--ink)}
+.keys span.on,.net span.on{box-shadow:none}
+.panel{border-radius:22px;border:0;color:var(--bg)}
+.panel .bar button,.panel .tog{border-radius:10px;color:var(--bg);border-color:var(--bg);font-weight:700}
+.panel .bar button[aria-pressed="true"]{background:var(--glow);color:var(--ink);border-color:var(--glow)}
+.fn button,.blk button,.wht button{color:var(--bg);border-color:var(--ink);font-weight:700}
+.fn span,.device .note{color:var(--line)}.note{color:var(--dim)}.lcd{color:var(--ink)!important}.panel .lcd{padding:8px 16px}.toc a,.box{border-radius:12px;border-width:2px}
+.faq details{border-bottom:2px solid var(--line)}
+table{font-size:16px}th,td{border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+@media (max-width:480px){h1{font-size:46px}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="./">NEURAL JOHNNY</a>
+    <a class="brand" href="./">Carried Away</a>
     <div class="links">
-      <a href="#features">Features</a><a href="#play">How it plays</a><a href="#knobs">Knobs</a><a href="#pads">Pads</a><a href="#screens">Screens</a><a href="#lights">Lights</a><a href="#install">Install</a><a href="manual/">Manual</a><a href="play/">Try it</a><a href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/releases/tag/v1.0.0">Release 1.0.0</a><a id="gh" href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1">GitHub</a>
+      <a href="#features">Features</a><a href="#play">How it plays</a><a href="#knobs">Knobs</a><a href="#pads">Pads</a><a href="#screens">Screens</a><a href="#lights">Lights</a><a href="#install">Install</a><a href="manual/">Manual</a><a href="play/">Try it</a><a href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/releases">Releases</a><a id="gh" href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1">GitHub</a>
     </div>
   </div>
 </nav>
@@ -88,19 +124,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <header class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">M-VAVE FM-1 · VERSION 1.0 · TESTED ON HARDWARE</p>
-      <h1>NEURAL<small>JOHNNY</small></h1>
-      <p class="lead">Play 1 to 16 notes. A tiny neural network inside the FM-1 keeps your melody going as a hypnotic techno track: it answers you, changes a note or two every time round, brings in a new sound every 8 bars and lets them breathe. Tap a groove on the panel buttons and it continues that too. Turn the knobs to steer it. Every sound is an oscillator line on a 90s phone screen, and the keys fire like neurons.</p>
+      <p class="kicker">M-VAVE FM-1 · VERSION 1.1 · FORMERLY NEURAL JOHNNY</p>
+      <h1>Carried<small>Away</small></h1>
+      <p class="lead">Play 1 to 16 notes. A tiny neural network inside the FM-1 keeps your melody going as a hypnotic techno track: it answers you, changes a note or two every time round, brings in a new sound every 8 bars and lets them breathe. Tap a groove on the panel buttons and it continues that too. Turn the knobs to steer it. Every sound is a moving layer of colour on the screen, and the keys fire like neurons.</p>
       <div class="actions">
         <a class="btn primary" href="install/">INSTALL ›</a>
         <a class="btn" href="play/">TRY IN BROWSER</a>
         <a class="btn" href="manual/">MANUAL</a>
-        <a class="btn" href="downloads/NeuralJohnny.fwsc" download>NEURALJOHNNY.FWSC</a>
+        <a class="btn" href="downloads/NeuralJohnny.fwsc" download>FIRMWARE FILE</a>
       </div>
-      <p class="tested">Tested on a real M-VAVE FM-1 (FCC ID: 2ARCP-FM1): the AI runs on the device itself, and it works surprisingly well. Try it yourself.</p>
+      <p class="tested">Version 1.0 was tested on a real M-VAVE FM-1 (FCC ID: 2ARCP-FM1): the AI runs on the device itself, and it works surprisingly well. Try it yourself.</p>
     </div>
-    <div class="device" aria-label="The Neural Johnny screen with all seven sounds playing, and the panel lights under it">
-      <img src="assets/full.png" width="480" height="480" alt="Neural Johnny screen: seven oscillator lines in square pixels crossing the middle of a two-tone green LCD, one for each sound playing">
+    <div class="device" aria-label="The Carried Away screen with all seven sounds playing, and the panel lights under it">
+      <img src="assets/full.png" width="480" height="480" alt="Carried Away screen: seven coloured layers stacked like strata, one for each sound playing, each with its own wave on top">
       <div class="net" aria-hidden="true"><div class="btns" id="nbtns"></div><div class="keys" id="nkeys"></div></div>
       <p class="note">Real screen, drawn by the firmware's own code in the host test. Under it: the 14 button lights and 27 key lights firing as a neural net.</p>
     </div>
@@ -133,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h2>How it plays</h2>
     <p class="sub">There is nothing to set up. Switch on, play, listen.</p>
     <ol class="steps">
-      <li><div><h3>Give it an idea</h3><p>The start screen says <code>PLAY ME 1-16 NOTES</code>. Play a short melody. The first note starts a silent 132 BPM clock and every note snaps to a sixteenth.</p></div></li>
+      <li><div><h3>Give it an idea</h3><p>The start screen says <code>PLAY ME 1 TO 16 NOTES</code>. Play a short melody. The first note starts a silent 132 BPM clock and every note snaps to a sixteenth.</p></div></li>
       <li><div><h3>Stop, and it answers</h3><p>Leave a short gap. Right on the next sixteenth the model plays its answer, the same length as your motif: 1 bar for 1 bar, 2 for 2. Then both loop.</p></div></li>
       <li><div><h3>Let it grow</h3><p>Every repeat sounds a little different. Every 8 bars a new sound joins, in this order:</p>
         <ul class="order"><li><b>0</b>MELODY</li><li><b>8</b>KICK</li><li><b>16</b>BASS</li><li><b>24</b>HATS</li><li><b>32</b>DRONE</li><li><b>40</b>CLAP</li><li><b>48</b>ECHO</li><li><b>56</b>PERC</li></ul></div></li>
@@ -169,7 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="pads">
   <div class="wrap">
     <h2>Drum pads and OCT</h2>
-    <p class="sub">The buttons above the screen play drums. Tap 1 or 2 bars and stop, just like the melody: the groove model answers with a varied copy and develops it a little every repeat. Your groove is an extra layer, on top of Johnny's own kick, hats, clap and perc. While you tap a new groove, the old one waits.</p>
+    <p class="sub">The buttons above the screen play drums. Tap 1 or 2 bars and stop, just like the melody: the groove model answers with a varied copy and develops it a little every repeat. Your groove is an extra layer, on top of the app's own kick, hats, clap and perc. While you tap a new groove, the old one waits.</p>
     <div class="tablewrap">
     <table>
       <thead><tr><th scope="col">Button</th><th scope="col">Plays</th><th scope="col">Button</th><th scope="col">Plays</th></tr></thead>
@@ -194,13 +230,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="screens">
   <div class="wrap">
     <h2>Screens</h2>
-    <p class="sub">80 × 80 square pixels on the 240 × 240 screen, two shades of green, no phone maker's logo. One oscillator line for every sound; a sound that rests loses its line. All pictures come from the firmware's own drawing code.</p>
+    <p class="sub">The Beyond Presets look. Every sound is one layer of liquid, stacked in the order they came in: a soft wave for the melody, a swell for the kick, a saw for the bass, noise for the hats. A sound that rests loses its layer. All pictures come from the firmware's own drawing code.</p>
     <div class="shots">
-      <figure><img src="assets/boot.png" width="480" height="480" loading="lazy" alt="Start screen: NEURAL JOHNNY, PLAY ME 1-16 NOTES. I WILL CARRY YOUR MELODY ON, a blinking cursor, ORION-MUSICA"><figcaption><b>START</b> The only words you will see. The cursor blinks.</figcaption></figure>
-      <figure><img src="assets/lead.png" width="480" height="480" loading="lazy" alt="One oscillator line: the melody alone"><figcaption><b>MELODY</b> Your motif and its answer, alone.</figcaption></figure>
-      <figure><img src="assets/kick.png" width="480" height="480" loading="lazy" alt="Two lines: melody and kick"><figcaption><b>KICK</b> The second line, from bar 8.</figcaption></figure>
-      <figure><img src="assets/full.png" width="480" height="480" loading="lazy" alt="Seven lines crossing: the full track"><figcaption><b>FULL</b> Seven sounds, seven lines.</figcaption></figure>
-      <figure><img src="assets/sound.png" width="480" height="480" loading="lazy" alt="Label at the top: SOUND 2, SOFT>HOLLOW, over the lines"><figcaption><b>PRESETS</b> The sound on its way from SOFT to HOLLOW.</figcaption></figure>
+      <figure><img src="assets/boot.png" width="480" height="480" loading="lazy" alt="Start screen: the octopus, Carried Away, Play me 1 to 16 notes. I get carried away. Beyond Presets 1.1.0"><figcaption><b>START</b> Play me 1 to 16 notes. I get carried away.</figcaption></figure>
+      <figure><img src="assets/lead.png" width="480" height="480" loading="lazy" alt="One lime layer: the melody alone"><figcaption><b>MELODY</b> Your motif and its answer, alone.</figcaption></figure>
+      <figure><img src="assets/kick.png" width="480" height="480" loading="lazy" alt="Three layers: the melody, the kick and the tapped drums"><figcaption><b>KICK</b> The kick joins from bar 8, here with a tapped groove under it.</figcaption></figure>
+      <figure><img src="assets/full.png" width="480" height="480" loading="lazy" alt="Seven layers: the full track"><figcaption><b>FULL</b> Seven sounds, seven layers.</figcaption></figure>
+      <figure><img src="assets/sound.png" width="480" height="480" loading="lazy" alt="Label at the top: SOUND 2, SOFT>HOLLOW, over the layers"><figcaption><b>PRESETS</b> The sound on its way from SOFT to HOLLOW.</figcaption></figure>
       <figure><img src="assets/filter.png" width="480" height="480" loading="lazy" alt="Label at the top: LOW-PASS 80, K1 FILTER"><figcaption><b>K1</b> Low-pass filter for the breakdown.</figcaption></figure>
       <figure><img src="assets/mutate.png" width="480" height="480" loading="lazy" alt="Label at the top: MUTATE 6, ALIVE"><figcaption><b>K3</b> The model gets a little more adventurous.</figcaption></figure>
     </div>
@@ -210,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="lights">
   <div class="wrap">
     <h2>Neural lights</h2>
-    <p class="sub">The FM-1's lights are on or off, so Johnny draws with movement instead of brightness. Impulses run along the 27 keys like signals along a nerve and now and then branch over to the 14 buttons. The strip under the screen at the top of this page runs the same rules.</p>
+    <p class="sub">The FM-1's lights are on or off, so the app draws with movement instead of brightness. Impulses run along the 27 keys like signals along a nerve and now and then branch over to the 14 buttons. The strip under the screen at the top of this page runs the same rules.</p>
     <div class="tablewrap">
     <table>
       <thead><tr><th scope="col">Sound</th><th scope="col">Light</th></tr></thead>
@@ -239,7 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><div><h3>Back up</h3><p>Export the projects, voices and samples you want to keep.</p></div></li>
       <li><div><h3>Connect</h3><p>Switch the FM-1 on and plug it straight into the computer with a USB data cable.</p></div></li>
       <li><div><h3>Install</h3><p>Open the <a href="install/">installer page</a>, press START and follow it. Coming from stock V15, enable force flash once.</p></div></li>
-      <li><div><h3>Play</h3><p>The FM-1 restarts on the green NEURAL JOHNNY screen. Play a few notes.</p></div></li>
+      <li><div><h3>Play</h3><p>The FM-1 restarts on the lime Carried Away screen. Play a few notes.</p></div></li>
     </ol>
     <p style="margin-top:24px"><a class="btn primary" href="install/">OPEN THE INSTALLER ›</a></p>
   </div>
@@ -248,14 +284,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="limits">
   <div class="wrap">
     <h2>Good to know</h2>
-    <div class="warn"><strong>VERSION 1.0.0 · tested on hardware.</strong> Neural Johnny has been tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1), and the melody and groove models run on the device itself, surprisingly well. Every build also passes the official JieLi toolchain, the SDK's memory checks and a PC test of the real model, synth and screen code. It is firmware, so back up before you install. What changed: <a href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/blob/main/CHANGELOG.md">changelog</a>.</div>
+    <div class="warn"><strong>VERSION 1.1 · new screens.</strong> Version 1.0.0 (then called Neural the app) was tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1), models and all. 1.1 keeps the same models, synth and lights and draws the screen anew. Every build passes the JieLi toolchain, the SDK's memory checks and a PC test of the real model, synth and screen code. Back up before you install. What changed: <a href="https://github.com/orion-musica/NEURAL-JOHNNY-FM-1/blob/main/CHANGELOG.md">changelog</a>.</div>
     <div class="grid2" style="margin-top:18px">
       <div class="card"><h3>What the model learned</h3><p>It was trained on a rule-built set of hypnotic techno motifs: minor modes, pedal tones, short cells repeated with small changes. Anyone can retrain it on their own loops with one Python script.</p></div>
       <div class="card"><h3>Kept in key</h3><p>The model only picks notes from the scale and range of what you played, so even a WILD setting stays musical.</p></div>
       <div class="card"><h3>Two models</h3><p>The melody model (about 8,400 weights) and the groove model (about 4,400 weights) are separate. The groove model gives each of the 11 drums its own chance per sixteenth and mostly keeps to the drums you played.</p></div>
       <div class="card"><h3>Buttons are not pads</h3><p>The FM-1's buttons have no velocity and a firmer press than rubber pads. Every hit snaps to a sixteenth, so a rough tap still lands in time.</p></div>
-      <div class="card"><h3>Its own sounds</h3><p>Johnny plays its own small synth (FM melody, kick, bass, noise drums, drone). The FM-1's DX7 engine stays silent; MASTER is still the volume.</p></div>
-      <div class="card"><h3>Saves nothing</h3><p>Neural Johnny does not write to the FM-1's memory. Each session starts fresh from the start screen.</p></div>
+      <div class="card"><h3>Its own sounds</h3><p>The app plays its own small synth (FM melody, kick, bass, noise drums, drone). The FM-1's DX7 engine stays silent; MASTER is still the volume.</p></div>
+      <div class="card"><h3>Saves nothing</h3><p>Carried Away does not write to the FM-1's memory. Each session starts fresh from the start screen.</p></div>
     </div>
   </div>
 </section>
@@ -263,8 +299,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <footer>
   <div class="wrap">
-    <span>Neural Johnny 1.0.0 by Orion-Musica · code written together with Claude · built on FM1 Open</span>
-    <span>GPL-3.0 with the FM1 SDK linking exception · not affiliated with M-VAVE · no phone maker's logo or name is used</span>
+    <span>Carried Away 1.1.0 by Orion-Musica · code written together with Claude · built on FM1 Open</span>
+    <span>GPL-3.0 with the FM1 SDK linking exception · not affiliated with M-VAVE</span>
   </div>
 </footer>
 

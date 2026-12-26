@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
-# Neural Johnny: build the distribution package and refresh the site in docs/.
+# Carried Away: build the distribution package and refresh the site in docs/.
 #   docs/install/flasher.html        official FM1 Open web installer with this firmware inside
-#   (docs/install/index.html is the Neural Johnny installer page that checks the build and opens flasher.html)
+#   (docs/install/index.html is the Carried Away installer page that checks the build and opens flasher.html)
 #   docs/downloads/NeuralJohnny.fwsc   the firmware package
 #   docs/downloads/JOHNNY_README.md     technical notes
 # Usage (PowerShell, from the repository root):
@@ -22,7 +22,7 @@ if ([string]::IsNullOrWhiteSpace($SourceUrl) -or -not $SourceUrl.StartsWith('htt
     throw 'Set FM1_SOURCE_URL to the HTTPS address of this repository''s source archive, for example https://github.com/<user>/<repo>/archive/refs/heads/main.zip'
 }
 
-Write-Host 'Neural Johnny: building the distribution package...'
+Write-Host 'Carried Away: building the distribution package...'
 & (Join-Path $root 'sdk\Build.ps1') -Package -Toolchain $Toolchain -SourceUrl $SourceUrl
 
 $installer = Join-Path $root 'build\official-web\FM1-Official-Open-Source.html'

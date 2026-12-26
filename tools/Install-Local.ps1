@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
-# Neural Johnny: one-click local install.
+# Carried Away: one-click local install.
 # 1. finds the JieLi toolchain   2. builds the firmware and the installer page
 # 3. starts a local server and opens the installer in Chrome or Edge.
 # Run from INSTALL-JOHNNY.bat in the repository root.
@@ -22,7 +22,7 @@ function Stop-WithMessage($text) {
 }
 
 Say ''
-Say '  Neural Johnny - instalacja lokalna' 'Green'
+Say '  Carried Away - instalacja lokalna' 'Green'
 Say '  --------------------' 'DarkGray'
 Say ''
 

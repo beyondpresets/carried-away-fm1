@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - the player's drum groove on the panel buttons (see johnny_groove.h).
+/* CARRIED AWAY - the player's drum groove on the panel buttons (see johnny_groove.h).
  *
  * Works like the melody: tap 1 or 2 bars on the pads, stop, and the groove
  * model writes an answer of the same length; groove and answer loop on their

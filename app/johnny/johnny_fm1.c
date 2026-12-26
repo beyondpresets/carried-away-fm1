@@ -2,7 +2,7 @@
  * Connects the platform-independent app to the FM-1 panel, LCD and LEDs.
  * Not part of the PC test or the browser version.
  *
- * Hook-up (NEURAL_JOHNNY in johnny_fm1.h), the same places Echo Ludwig uses:
+ * Hook-up (NEURAL_JOHNNY in johnny_fm1.h), the same places All Ears uses:
  *   app/screen.c        groove_screen_init()    -> johnny_fm1_init()
  *   app/screen.c        groove_screen_control() -> johnny_fm1_control()
  *   app/audio_output.c  fm1_output_mix() starts with johnny_audio_render(output, FM1_BLOCK_FRAMES) */

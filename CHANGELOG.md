@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-26
+
+New name and new screens. The models, the synth, the lights and the controls are those of 1.0.0.
+
+- **Carried Away** is the new name of Neural Johnny. The download files and the web address stay the same.
+- **Screen:** the Fala 240 style of Beyond Presets. Every sound is a layer of coloured liquid with its own wave on top,
+  drawn with smooth edges at the full 240 × 240 instead of 80 × 80 square pixels. Knob names and values sit in a yellow card.
+- **Start screen:** the octopus, the new name and "Play me 1 to 16 notes. I get carried away."
+
 ## 1.0.0 — 2026-11-27
 
 First stable release. Tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1).

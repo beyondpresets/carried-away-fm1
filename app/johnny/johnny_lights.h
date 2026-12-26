@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - neural light waves over all 41 LEDs (27 keys, 14 buttons).
+/* CARRIED AWAY - neural light waves over all 41 LEDs (27 keys, 14 buttons).
  * Every hit of the music fires impulses that run along the keys like signals
  * along an axon and now and then branch over to the button row. */
 #pragma once

@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - groove model inference (see johnny_drums.h).
+/* CARRIED AWAY - groove model inference (see johnny_drums.h).
  * Feature layout must match johnny/tools/train_drums.py:features(). */
 #include "johnny_drums.h"
 #include "johnny_drum_weights.h"

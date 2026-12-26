@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - neural light waves (see johnny_lights.h).
+/* CARRIED AWAY - neural light waves (see johnny_lights.h).
  *
  * Geometry: two rows of "neurons". The keys F3..G5 are LEDs 14..40 at
  * x = 0..26; the 14 panel buttons (LEDs 0..13) are spread over the same

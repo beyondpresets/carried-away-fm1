@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - portability shims shared by every johnny_*.c file.
+/* CARRIED AWAY - portability shims shared by every johnny_*.c file.
  * On the FM-1 the SDK header supplies FM1_AUDIO_CODE / FM1_AUDIO_DATA
  * (code and tables that must stay in RAM for the audio interrupt).
  * The host / browser builds define FM1_HOST_TEST and get empty macros. */

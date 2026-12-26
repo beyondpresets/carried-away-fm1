@@ -1,10 +1,10 @@
-NEURAL JOHNNY - player notes
+Carried Away - player notes
 ========================
-Version 1.0.0, tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1).
+Version 1.1.0, formerly Neural the app. Version 1.0.0 was tested on an original M-VAVE FM-1 (FCC ID: 2ARCP-FM1).
 
 START
-  The start screen shows the name, "PLAY ME 1-16 NOTES. I WILL CARRY YOUR MELODY ON."
-  and a small ORION-MUSICA V1.0.0.
+  The start screen shows the name, "PLAY ME 1 TO 16 NOTES. I GET CARRIED AWAY."
+  and a small BEYOND PRESETS 1.1.0.
   Press any key: that note is the first 16th of bar 1. A silent 132 BPM clock starts.
 
 YOUR MELODY
@@ -33,8 +33,8 @@ A NEW MELODY
   the model continues your new motif. Sounds not yet in arrive at random 8-bar lines.
 
 SCREEN
-  One oscillator line per sound, in 80 x 80 square pixels on a two-tone green LCD.
-  A resting sound's line disappears. The key under the melody note lights up.
+  One layer of colour per sound, stacked in the order they came in, each with its own wave on top.
+  A resting sound's layer disappears. The key under the melody note lights up.
 
 LIGHTS
   All 41 LEDs (27 keys, 14 buttons) fire as a neural net, in time with the music:
@@ -48,7 +48,7 @@ DRUM PADS
   The buttons FX SCL ENV LFO EDIT GLO SAVE ARP SEQ PLAY REC play
   kick, snare, clap, rim, closed hat, open hat, low tom, high tom, ride, shaker, cowbell.
   Tap a 1- or 2-bar groove and stop (same rules as the melody): the groove model answers
-  and keeps developing it as an extra layer, GROOVE, on top of Johnny's own drums.
+  and keeps developing it as an extra layer, GROOVE, on top of the app's own drums.
   While you tap a new groove the old one waits. K3 and K4 steer it too.
 
 OCT- / OCT+
@@ -78,6 +78,6 @@ CONTROLS
   While a knob turns, its name and value show at the top of the screen for a second.
 
 STORAGE
-  Neural Johnny saves nothing in the FM-1's Flash.
+  Carried Away saves nothing in the FM-1's Flash.
 
 Full manual with pictures: https://orion-musica.github.io/NEURAL-JOHNNY-FM-1/manual/

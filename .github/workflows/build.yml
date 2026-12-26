@@ -1,6 +1,6 @@
-# Neural Johnny: build the firmware and the installer site in the cloud (GitHub Actions).
+# Carried Away: build the firmware and the installer site in the cloud (GitHub Actions).
 # Runs on every push to main, or by hand: Actions > build > Run workflow.
-# Result: the "Neural Johnny" download (firmware, installer, checksum) and, if GitHub Pages
+# Result: the "Carried Away" download (firmware, installer, checksum) and, if GitHub Pages
 # is set to "GitHub Actions", the live site with a ready installer.
 name: build
 
@@ -26,7 +26,7 @@ jobs:
         timeout-minutes: 40
         run: ./tools/ci/Install-JieLi.ps1
 
-      - name: Build Neural Johnny (firmware + installer + site)
+      - name: Build Carried Away (firmware + installer + site)
         shell: pwsh
         timeout-minutes: 30
         run: |
@@ -83,7 +83,7 @@ jobs:
           $notes += ('SHA-256: `' + $sha + '`')
           Set-Content -Path release-notes.md -Value $notes -Encoding utf8
           Copy-Item docs/install/flasher.html NeuralJohnny-installer.html
-          gh release create $tag --target $env:GITHUB_SHA docs/downloads/NeuralJohnny.fwsc docs/downloads/SHA256SUMS.txt docs/downloads/JOHNNY_README.md NeuralJohnny-installer.html --title ('Neural Johnny ' + $version) --notes-file release-notes.md
+          gh release create $tag --target $env:GITHUB_SHA docs/downloads/NeuralJohnny.fwsc docs/downloads/SHA256SUMS.txt docs/downloads/JOHNNY_README.md NeuralJohnny-installer.html --title ('Carried Away ' + $version) --notes-file release-notes.md
 
       - uses: actions/upload-pages-artifact@v3
         with:

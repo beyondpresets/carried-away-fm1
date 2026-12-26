@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - WebAssembly glue: the browser runs the very same app, model,
+/* CARRIED AWAY - WebAssembly glue: the browser runs the very same app, model,
  * synth and screen code as the FM-1 firmware. */
 #include <stddef.h>
 #include <stdint.h>

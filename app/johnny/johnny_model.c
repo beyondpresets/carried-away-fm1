@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - TinyML melody model inference (see johnny_model.h).
+/* CARRIED AWAY - TinyML melody model inference (see johnny_model.h).
  * Feature layout must match johnny/tools/train_model.py:features(). */
 #include "johnny_model.h"
 #include "johnny_weights.h"

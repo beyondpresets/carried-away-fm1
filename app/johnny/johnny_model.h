@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - TinyML melody model (int8 MLP, about 8.4k weights).
+/* CARRIED AWAY - TinyML melody model (int8 MLP, about 8.4k weights).
  * Tokens: 0 = rest, 1..37 = -12..+24 semitones from the tonic.
  * Runs in the control task only (never in the audio interrupt). */
 #pragma once

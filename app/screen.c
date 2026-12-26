@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception */
 #include "instrument.h"
-#include "johnny/johnny_fm1.h"  /* NEURAL JOHNNY */
+#include "johnny/johnny_fm1.h"  /* CARRIED AWAY */
 #include "fm_patch.h"
 #include "version.h"
 #include "fm1_engine_control.h"

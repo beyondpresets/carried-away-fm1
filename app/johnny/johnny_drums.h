@@ -1,4 +1,4 @@
-/* NEURAL JOHNNY - TinyML groove model (int8 MLP, about 4.4k weights).
+/* CARRIED AWAY - TinyML groove model (int8 MLP, about 4.4k weights).
  * For one 16th of a looping groove: the chance that each pad drum hits.
  * Control task only. */
 #pragma once

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NEURAL JOHNNY - render the website's screen pictures (docs/assets/*.png)
+"""CARRIED AWAY - render the website's screen pictures (docs/assets/*.png)
 with the firmware's own drawing code: builds the PC test, runs the scripted
 player and saves the LCD at chosen moments, 2x, as PNG. Needs gcc, numpy, Pillow."""
 import os, subprocess, tempfile

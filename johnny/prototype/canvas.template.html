@@ -3,63 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Johnny</title>
+<title>Carried Away</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: late-night hypnotic techno, quiet and confident.
-   IDEA: a 90s handset lying on a club table; its green LCD is the whole show.
-   PICTURE: the FM-1's own screen, drawn by the firmware engine, inside the phone body.
-   COLOUR: charcoal handset, pale LCD green, olive ink; the page stays in the dark room.
-   TYPE: Silkscreen for labels, VT323 for small print. LAYOUT: phone centred, keys under it. */
-:root{color-scheme:dark;--room:#0d0f0c;--body:#23271f;--edge:#353b2f;--lcd:#c7f0d8;--ink:#43523d;--dim:#8d9c84}
-:root[data-theme=light]{--room:#dfe5d8;--body:#23271f;--edge:#353b2f;--dim:#4f5a48}
-:root[data-theme=dark]{--room:#0d0f0c}
+/* The Beyond Presets look (Fala): cream page, ink device, lime for what is playing now.
+   Asimovian for the name, Hanken Grotesk for everything else. */
+:root{color-scheme:light;--room:#fffcf0;--body:#2f2d28;--edge:#2f2d28;--lcd:#eefc57;--ink:#2f2d28;--dim:#d9d5c6}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 30%,#1b2117 0,var(--room) 70%);color:var(--lcd);font:16px/1.5 'VT323',ui-monospace,monospace;overflow-x:clip}
-:root[data-theme=light] body{background:var(--room)}
+html,body{margin:0;min-height:100%;background:var(--room);color:var(--ink);font:500 16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
 main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 12px 32px}
-.phone{background:linear-gradient(160deg,#2e3428 0,var(--body) 45%,#181b15 100%);border:1px solid var(--edge);border-radius:46px 46px 64px 64px;padding:26px 22px 24px;box-shadow:0 30px 60px -20px #000,inset 0 1px 0 #4a5240;width:min(420px,94vw)}
-.brand{font:12px 'Silkscreen',monospace;color:var(--dim);text-align:center;margin:0 0 12px}
-.bezel{background:#12140f;border-radius:14px;padding:12px;box-shadow:inset 0 2px 8px #000}
-canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:4px;background:var(--lcd)}
+.phone{background:var(--body);border-radius:32px;padding:20px 20px 24px;width:min(420px,94vw)}
+.brand{font:400 26px/1.2 'Asimovian','Hanken Grotesk',sans-serif;color:var(--lcd);text-align:center;margin:0 0 12px}
+.bezel{padding:0}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:20px;background:var(--lcd)}
 .layers{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:14px}
-.layers span{font:10px 'Silkscreen',monospace;text-align:center;color:#4c5444;padding:3px 0;border-radius:3px;transition:color .15s,background .15s}
+.layers span{font:700 12px 'Hanken Grotesk',sans-serif;text-align:center;color:#8a867a;padding:3px 0;border-radius:3px;transition:color .15s,background .15s}
 .layers span.on{color:var(--ink);background:var(--lcd)}
 .panel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
-.panel button{min-height:38px;padding:2px 0 0;font:8px/1.1 'Silkscreen',monospace;color:var(--dim);background:#1c2018;border:1px solid #11140e;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .06s}
-.panel button small{font:7px 'Silkscreen',monospace;color:#5d6956}
-.panel button.lit{background:var(--lcd);color:var(--ink);box-shadow:0 0 10px var(--lcd)}
+.panel button{min-height:38px;padding:2px 0 0;font:700 11px/1.1 'Hanken Grotesk',sans-serif;color:var(--dim);background:#45423b;border:1px solid #2f2d28;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .06s}
+.panel button small{font:700 11px 'Hanken Grotesk',sans-serif;color:#8a867a}
+.panel button.lit{background:var(--lcd);color:var(--ink);}
 .panel button.lit small{color:var(--ink)}
 .panel button:focus-visible{outline:2px solid var(--lcd);outline-offset:2px}
-.piano button.lit{box-shadow:0 0 14px 2px var(--lcd)}
 .knobs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
-.knob{display:flex;flex-direction:column;align-items:center;gap:5px;font:9px 'Silkscreen',monospace;color:var(--dim);user-select:none}
-.knob button{width:42px;height:42px;border-radius:50%;border:1px solid #11140e;background:radial-gradient(circle at 35% 30%,#4a5240,#1c2018 70%);position:relative;cursor:ns-resize;touch-action:none;padding:0}
-.knob button::after{content:'';position:absolute;left:50%;top:5px;width:2px;height:12px;margin-left:-1px;background:var(--lcd);border-radius:1px;transform-origin:1px 16px;transform:rotate(var(--a,0deg))}
+.knob{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 11px 'Hanken Grotesk',sans-serif;color:var(--dim);user-select:none}
+.knob button{width:42px;height:42px;border-radius:50%;border:1px solid #2f2d28;background:#fffcf0;position:relative;cursor:ns-resize;touch-action:none;padding:0}
+.knob button::after{content:'';position:absolute;left:50%;top:5px;width:2px;height:12px;margin-left:-1px;background:var(--ink);border-radius:1px;transform-origin:1px 16px;transform:rotate(var(--a,0deg))}
 .knob button:focus-visible{outline:2px solid var(--lcd);outline-offset:2px}
-.home{display:block;margin:14px auto 0;font:12px 'Silkscreen',monospace;color:var(--lcd);background:#2b3125;border:1px solid var(--edge);border-radius:20px;min-height:44px;padding:0 22px;cursor:pointer}
+.home{display:block;margin:14px auto 0;font:700 14px 'Hanken Grotesk',sans-serif;color:var(--lcd);background:transparent;border:2px solid var(--lcd);border-radius:20px;min-height:44px;padding:0 22px;cursor:pointer}
 .home:focus-visible,.piano button:focus-visible,#start:focus-visible{outline:2px solid var(--lcd);outline-offset:2px}
 .piano{display:flex;justify-content:center;height:96px;width:min(760px,100%);overflow-x:auto;padding-bottom:4px}
-.piano button{width:28px;height:96px;flex:none;padding:0;border:1px solid #11140e;border-radius:0 0 4px 4px;background:var(--lcd);touch-action:none;user-select:none;cursor:pointer}
-.piano button.b{background:#2b3125;height:58px;width:20px;margin:0 -10px;z-index:1;border-color:#11140e}
-.piano button.lit{background:var(--ink)}
-.piano button.b.lit{background:#8fb39b}
-.hint{color:var(--dim);text-align:center;max-width:56ch;margin:0;font-size:18px}
-.hint b{color:var(--lcd);font-weight:400}
-#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(9,11,8,.92);border:0;color:var(--lcd);cursor:pointer;width:100%;font:inherit}
+.piano button{width:28px;height:96px;flex:none;padding:0;border:1px solid #2f2d28;border-radius:0 0 8px 8px;background:#fff;touch-action:none;user-select:none;cursor:pointer}
+.piano button.b{background:#2f2d28;height:58px;width:20px;margin:0 -10px;z-index:1;border-color:#2f2d28}
+.piano button.lit{background:#fc7a57}
+.piano button.b.lit{background:#fc7a57}
+.hint{color:var(--ink);text-align:center;max-width:56ch;margin:0;font-size:18px}
+.hint b{font-weight:700}
+#start{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--lcd);border:0;color:var(--ink);cursor:pointer;width:100%;font:inherit}
 #start span{display:block;text-align:center}
-#start strong{display:block;font:400 clamp(30px,7vw,46px)/1.05 'Silkscreen',monospace;margin-bottom:10px}
-#start small{color:var(--dim);font-size:20px}
-@media(max-width:600px){.phone{padding:20px 14px 18px;border-radius:34px 34px 48px 48px}.layers span{font-size:7px}.piano button{width:24px}.piano button.b{width:16px;margin:0 -8px}}
+#start strong{display:block;font:400 clamp(44px,9vw,72px)/1.05 'Asimovian','Hanken Grotesk',sans-serif;margin-bottom:10px}
+#start small{color:var(--ink);font-size:20px}
+@media(max-width:600px){.phone{padding:20px 14px 18px;border-radius:34px 34px 48px 48px}.layers span{font-size:9px}.piano button{width:24px}.piano button.b{width:16px;margin:0 -8px}}
 @media(prefers-reduced-motion:reduce){.layers span{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="phone">
-    <p class="brand">NEURAL JOHNNY &middot; FM-1</p>
-    <div class="bezel"><canvas id="lcd" width="240" height="240" role="img" aria-label="Neural Johnny screen: one oscillator line for every sound that plays"></canvas></div>
+    <p class="brand">Carried Away &middot; FM-1</p>
+    <div class="bezel"><canvas id="lcd" width="240" height="240" role="img" aria-label="Carried Away screen: one layer of colour for every sound that plays"></canvas></div>
     <div class="layers" id="layers" aria-label="Layers playing"></div>
     <div class="panel" id="panel" aria-label="FM-1 panel buttons: drum pads, OCT mute and solo, HOME"></div>
     <div class="knobs" id="knobs" aria-label="Knobs: drag up or down, scroll, or focus and use the arrow keys"></div>
@@ -67,7 +60,7 @@ canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-
   <div class="piano" id="piano" aria-label="FM-1 keys, F3 to G5"></div>
   <p class="hint">Play <b>1&ndash;16 notes</b> and stop: the model answers and keeps developing your motif, a new layer every 8 bars. Play a new melody at any time. Keys: <b>A W S E D F T G Y H U J K O L P ; '</b> from C4, <b>Z / X</b> octave, <b>Esc</b> home. Knobs: drag, scroll, or <b>1 2</b> filter, <b>3 4</b> drive, <b>5 6</b> mutate, <b>7 8</b> notes, <b>9 0</b> preset sound, <b>[ ]</b> tempo, <b>- =</b> length. Drum pads: <b>Q R I C V B N M , . /</b> (kick to cowbell), tap a groove and stop: the model continues it too. <b>&larr;</b> OCT&minus; mutes sounds one by one, <b>&rarr;</b> OCT+ brings them back, hold <b>both</b> for one random sound alone.</p>
 </main>
-<button id="start"><span><strong>NEURAL JOHNNY</strong><small>tap or press a key &middot; sound on</small></span></button>
+<button id="start"><span><strong>Carried Away</strong><small>tap or press a key &middot; sound on</small></span></button>
 <script>
 {
 const WASM_B64 = "%%WASM%%";
